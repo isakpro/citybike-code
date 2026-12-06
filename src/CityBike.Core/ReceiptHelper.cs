@@ -5,12 +5,11 @@ namespace CityBike.Core;
 public class ReceiptHelper
 {
     private const int SecondsPerMinute = 60;
-    private const decimal UnlockFee = 10m;
-    private const decimal PricePerMinute = 2.5m;
-    private const decimal MaxPrice = 250m;
     private const decimal StudentDiscountRate = 0.1m;
     private const decimal PensionerDiscountRate = 0.2m;
     private const decimal StaffDiscountRate = 0.5m;
+
+    private readonly PriceCalculator _priceCalculator = new();
 
     public string Make(string? customerName, int seconds, int bikeId, CustomerType customerType, string? email, bool sendEmail)
     {
@@ -18,11 +17,7 @@ public class ReceiptHelper
         receipt = receipt + Greeting(customerName);
         receipt = receipt + "Kvitto för cykel " + bikeId + "\n";
         int startedMinutes = StartedMinutes(seconds);
-        decimal price = UnlockFee + startedMinutes * PricePerMinute;
-        if (price > MaxPrice)
-        {
-            price = MaxPrice;
-        }
+        decimal price = _priceCalculator.Calculate(seconds);
         receipt = receipt + "Tid: " + startedMinutes + " påbörjade minuter\n";
         receipt = receipt + "Pris före rabatt: " + FormatAmount(price) + " kr\n";
         decimal discount = Discount(price, customerType);
