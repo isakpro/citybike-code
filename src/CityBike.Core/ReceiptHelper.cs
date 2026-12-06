@@ -17,11 +17,7 @@ public class ReceiptHelper
         string receipt = "";
         receipt = receipt + Greeting(customerName);
         receipt = receipt + "Kvitto för cykel " + bikeId + "\n";
-        int startedMinutes = seconds / SecondsPerMinute;
-        if (seconds % SecondsPerMinute != 0)
-        {
-            startedMinutes = startedMinutes + 1;
-        }
+        int startedMinutes = StartedMinutes(seconds);
         decimal price = UnlockFee + startedMinutes * PricePerMinute;
         if (price > MaxPrice)
         {
@@ -70,5 +66,16 @@ public class ReceiptHelper
         }
 
         return "Hej " + customerName + "!\n";
+    }
+
+    private static int StartedMinutes(int seconds)
+    {
+        int startedMinutes = seconds / SecondsPerMinute;
+        if (seconds % SecondsPerMinute != 0)
+        {
+            startedMinutes = startedMinutes + 1;
+        }
+
+        return startedMinutes;
     }
 }
