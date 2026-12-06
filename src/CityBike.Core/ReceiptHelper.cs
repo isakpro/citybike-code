@@ -34,14 +34,7 @@ public class ReceiptHelper
         receipt = receipt + "Att betala: " + amountToPay.ToString("0.00", CultureInfo.InvariantCulture).Replace('.', ',') + " kr\n";
         if (sendEmail)
         {
-            if (email != null && email.Contains("@"))
-            {
-                receipt = receipt + "Skickas till " + email + "\n";
-            }
-            else
-            {
-                receipt = receipt + "Ingen giltig e-postadress, kvittot skickas inte\n";
-            }
+            receipt = receipt + EmailLine(email);
         }
         return receipt;
     }
@@ -85,5 +78,15 @@ public class ReceiptHelper
         }
 
         return 0;
+    }
+
+    private static string EmailLine(string? email)
+    {
+        if (email != null && email.Contains("@"))
+        {
+            return "Skickas till " + email + "\n";
+        }
+
+        return "Ingen giltig e-postadress, kvittot skickas inte\n";
     }
 }
