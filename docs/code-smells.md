@@ -34,6 +34,8 @@
    Åtgärd: Förenkla villkoren när hälsningen och e-postraden flyttas till egna metoder.
 
 ## Efter
-Vad blev bättre: 
-Vad återstår: 
-En sak jag medvetet lät vara, och varför: 
+Vad blev bättre: Alla namn säger vad de innehåller, och de magiska talen har blivit konstanter. Den långa metoden är uppdelad i Greeting, StartedMinutes, Discount, EmailLine och FormatAmount, och huvudmetoden är kortare än 30 rader. Kundtypen är en enum, priset räknas av PriceCalculator i stället för en egen kopia, och de sex parametrarna är samlade i recorden ReceiptRequest. Klassen heter nu ReceiptBuilder och metoden Build. Alla tolv characterization tests var gröna efter varje steg.
+
+Vad återstår: StartedMinutes räknar fortfarande påbörjade minuter på samma sätt som PriceCalculator, så den logiken finns kvar på två ställen. PriceCalculator skapas med new inuti klassen i stället för att skickas in, vilket gör den svår att byta ut i tester. Kvittot byggs med strängsammanfogning, och testerna har fortfarande otydliga namn som Make_Normal_18Min och ligger i ReceiptHelperTests. En negativ tid ger nu ett undantag från PriceCalculator i stället för ett pris, och det saknas ett test som beskriver det beteendet.
+
+En sak jag medvetet lät vara, och varför: E-postkontrollen i EmailLine använder fortfarande bara Contains("@") i stället för EmailValidator. EmailValidator är strängare, så ett byte skulle ändra vad klassen gör för adresser som anna@stad, och en refaktorisering ska inte ändra beteendet. Det bör göras som en egen ändring med nya tester.
