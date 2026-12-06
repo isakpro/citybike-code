@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace CityBike.Core;
 
-public class ReceiptHelper
+public class ReceiptBuilder
 {
     private const int SecondsPerMinute = 60;
     private const decimal StudentDiscountRate = 0.1m;
@@ -11,25 +11,25 @@ public class ReceiptHelper
 
     private readonly PriceCalculator _priceCalculator = new();
 
-    public string Make(string? customerName, int seconds, int bikeId, CustomerType customerType, string? email, bool sendEmail)
+    public string Build(ReceiptRequest request)
     {
         string receipt = "";
-        receipt = receipt + Greeting(customerName);
-        receipt = receipt + "Kvitto för cykel " + bikeId + "\n";
-        int startedMinutes = StartedMinutes(seconds);
-        decimal price = _priceCalculator.Calculate(seconds);
+        receipt = receipt + Greeting(request.CustomerName);
+        receipt = receipt + "Kvitto för cykel " + request.BikeId + "\n";
+        int startedMinutes = StartedMinutes(request.Seconds);
+        decimal price = _priceCalculator.Calculate(request.Seconds);
         receipt = receipt + "Tid: " + startedMinutes + " påbörjade minuter\n";
         receipt = receipt + "Pris före rabatt: " + FormatAmount(price) + " kr\n";
-        decimal discount = Discount(price, customerType);
+        decimal discount = Discount(price, request.CustomerType);
         if (discount > 0)
         {
             receipt = receipt + "Rabatt: " + FormatAmount(discount) + " kr\n";
         }
         decimal amountToPay = price - discount;
         receipt = receipt + "Att betala: " + FormatAmount(amountToPay) + " kr\n";
-        if (sendEmail)
+        if (request.SendEmail)
         {
-            receipt = receipt + EmailLine(email);
+            receipt = receipt + EmailLine(request.Email);
         }
         return receipt;
     }
